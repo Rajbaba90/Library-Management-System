@@ -1,0 +1,491 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package jFrame;
+
+import java.awt.Cursor;
+import java.awt.Toolkit;
+import java.awt.event.KeyEvent;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Statement;
+import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
+
+/**
+ *
+ * @author Anand
+ */
+public class StuDelete extends javax.swing.JFrame {
+
+    /**
+     * Creates new form StudentPrint
+     */
+    DefaultTableModel model;
+
+    public StuDelete() {
+        initComponents();
+        AllStudentDetails();
+        Section();
+    }
+
+    public void rSTableStudentDetails() {
+        String Year = combo_year.getSelectedItem().toString();
+        String Branch = combo_branch.getSelectedItem().toString();
+        try {
+            Connection con = DbConnection.getConnection();
+            String sql = "select * from student_details where year = ? and branch = ?";
+            PreparedStatement pst = con.prepareStatement(sql);
+
+            pst.setString(1, Year);
+            pst.setString(2, Branch);
+
+            ResultSet rs = pst.executeQuery();
+
+            while (rs.next()) {
+                String Enrollment = rs.getString("enrollment_no");
+                String StudentName = rs.getString("name");
+                String numbook = rs.getString("ibn");
+//                String Year = rs.getString("year");
+//                String Branch = rs.getString("branch");
+
+                Object[] obj = {Enrollment, StudentName, Year, Branch, numbook};
+                model = (DefaultTableModel) table_StudentDetails.getModel();
+                model.addRow(obj);
+            }
+        } catch (Exception e) {
+            System.out.print(e);
+        }
+    }
+
+//    student search by the Enrollment number..
+    public void searchByE() {
+        String name = txt_sbn.getText();
+
+        try {
+            Connection con = DbConnection.getConnection();
+            String sql = "select * from student_details where name = ?";
+            PreparedStatement pst = con.prepareStatement(sql);
+
+            pst.setString(1, name);
+//            pst.setString(2, Branch);
+
+            ResultSet rs = pst.executeQuery();
+
+            while (rs.next()) {
+                String Enrollment = rs.getString("enrollment_no");
+//                String StudentName = rs.getString("name");
+                String Year = rs.getString("year");
+                String Branch = rs.getString("branch");
+                String numbook = rs.getString("ibn");
+
+                Object[] obj = {Enrollment, name, Year, Branch, numbook};
+                model = (DefaultTableModel) table_StudentDetails.getModel();
+                model.addRow(obj);
+            }
+        } catch (Exception e) {
+            System.out.print(e);
+        }
+    }
+
+    public void AllStudentDetails() {
+        try {
+            Connection con = DbConnection.getConnection();
+            Statement st = con.createStatement();
+            String sql = "select * from student_details ";
+            ResultSet rs = st.executeQuery(sql);
+
+            while (rs.next()) {
+                String Enrollment = rs.getString("enrollment_no");
+                String StudentName = rs.getString("name");
+                String Year = rs.getString("year");
+                String Branch = rs.getString("branch");
+                String numbook = rs.getString("ibn");
+
+                Object[] obj = {Enrollment, StudentName, Year, Branch, numbook};
+                model = (DefaultTableModel) table_StudentDetails.getModel();
+                model.addRow(obj);
+            }
+        } catch (Exception e) {
+            System.out.print(e);
+        }
+    }
+
+//Delete record daata ..
+    
+    public void DeleteRecord() {
+    String Year = combo_year.getSelectedItem().toString();
+    String Branch = combo_branch.getSelectedItem().toString();
+    try {
+        Connection con = DbConnection.getConnection();
+        String sql = "DELETE FROM student_details WHERE year = ? AND branch = ?";
+        PreparedStatement pst = con.prepareStatement(sql);
+
+        pst.setString(1, Year);
+        pst.setString(2, Branch);
+
+        int rowsAffected = pst.executeUpdate();
+
+        if (rowsAffected > 0) {
+             JOptionPane.showMessageDialog(this, "Book issued successfully");
+        } else {
+             JOptionPane.showMessageDialog(this, "No records deleted");
+        }
+
+        pst.close();
+        con.close();
+    } catch (Exception e) {
+        System.out.print(e);
+    }
+}
+
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    public void clearTable() {
+        DefaultTableModel model = (DefaultTableModel) table_StudentDetails.getModel();
+        model.setRowCount(0);
+    }
+
+    private void Section() {
+        setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("book.png")));
+    }
+
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jPanel1 = new javax.swing.JPanel();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel12 = new javax.swing.JLabel();
+        combo_year = new javax.swing.JComboBox<>();
+        jLabel10 = new javax.swing.JLabel();
+        combo_branch = new javax.swing.JComboBox<>();
+        jLabel1 = new javax.swing.JLabel();
+        jPanel5 = new javax.swing.JPanel();
+        rSMaterialButtonCircle5 = new rojerusan.RSMaterialButtonCircle();
+        jButton1 = new javax.swing.JButton();
+        rSMaterialButtonCircle1 = new necesario.RSMaterialButtonCircle();
+        rSMaterialButtonCircle2 = new necesario.RSMaterialButtonCircle();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        table_StudentDetails = new rojeru_san.complementos.RSTableMetro();
+        kGradientPanel1 = new keeptoo.KGradientPanel();
+        rSMaterialButtonCircle6 = new rojerusan.RSMaterialButtonCircle();
+        txt_sbn = new app.bolivia.swing.JCTextField();
+        jButton2 = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setUndecorated(true);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jPanel2.setBackground(new java.awt.Color(102, 102, 255));
+        jPanel2.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jPanel2.setPreferredSize(new java.awt.Dimension(340, 704));
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel12.setBackground(new java.awt.Color(255, 51, 51));
+        jLabel12.setFont(new java.awt.Font("Sylfaen", 0, 20)); // NOI18N
+        jLabel12.setText("Select Year");
+        jPanel2.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 260, 230, 40));
+
+        combo_year.setBackground(new java.awt.Color(204, 204, 204));
+        combo_year.setFont(new java.awt.Font("Segoe UI", 0, 17)); // NOI18N
+        combo_year.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "3rd Year" }));
+        combo_year.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+            public void mouseMoved(java.awt.event.MouseEvent evt) {
+                combo_yearMouseMoved(evt);
+            }
+        });
+        jPanel2.add(combo_year, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, 310, 30));
+
+        jLabel10.setBackground(new java.awt.Color(255, 51, 51));
+        jLabel10.setFont(new java.awt.Font("Sylfaen", 0, 20)); // NOI18N
+        jLabel10.setText("Select Branch");
+        jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 350, 230, 40));
+
+        combo_branch.setBackground(new java.awt.Color(204, 204, 204));
+        combo_branch.setFont(new java.awt.Font("Segoe UI", 0, 17)); // NOI18N
+        combo_branch.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "CSE", "EE", "FT", " " }));
+        combo_branch.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+            public void mouseMoved(java.awt.event.MouseEvent evt) {
+                combo_branchMouseMoved(evt);
+            }
+        });
+        jPanel2.add(combo_branch, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 390, 310, 30));
+
+        jLabel1.setFont(new java.awt.Font("Serif", 1, 30)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 51, 51));
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/AddNewBookIcons/AddNewBookIcons/icons8_Student_Male_100px.png"))); // NOI18N
+        jLabel1.setText("STUDENTS");
+        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 110, 290, -1));
+
+        jPanel5.setBackground(new java.awt.Color(255, 51, 51));
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 305, Short.MAX_VALUE)
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+
+        jPanel2.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 210, 305, 5));
+
+        rSMaterialButtonCircle5.setText("<<");
+        rSMaterialButtonCircle5.setFont(new java.awt.Font("Serif", 1, 36)); // NOI18N
+        rSMaterialButtonCircle5.setPreferredSize(new java.awt.Dimension(80, 60));
+        rSMaterialButtonCircle5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                rSMaterialButtonCircle5ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(rSMaterialButtonCircle5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 80, 70));
+
+        jButton1.setBackground(new java.awt.Color(102, 102, 255));
+        jButton1.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/icons/Printer.png"))); // NOI18N
+        jButton1.setText("PRINT");
+        jButton1.setAlignmentY(0.0F);
+        jButton1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED, java.awt.Color.gray, java.awt.Color.gray));
+        jButton1.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+            public void mouseMoved(java.awt.event.MouseEvent evt) {
+                jButton1MouseMoved(evt);
+            }
+        });
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 620, 130, 40));
+
+        rSMaterialButtonCircle1.setBackground(new java.awt.Color(255, 51, 51));
+        rSMaterialButtonCircle1.setText("Find");
+        rSMaterialButtonCircle1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                rSMaterialButtonCircle1ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(rSMaterialButtonCircle1, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 450, 220, 60));
+
+        rSMaterialButtonCircle2.setBackground(new java.awt.Color(255, 51, 51));
+        rSMaterialButtonCircle2.setText("Delete");
+        rSMaterialButtonCircle2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                rSMaterialButtonCircle2ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(rSMaterialButtonCircle2, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 530, 220, 60));
+
+        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 340, 704));
+
+        table_StudentDetails.setAutoCreateRowSorter(true);
+        table_StudentDetails.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Enrollment No", "Name", "Branch", "Year", "No of Book"
+            }
+        ));
+        table_StudentDetails.setColorBackgoundHead(new java.awt.Color(102, 102, 255));
+        table_StudentDetails.setDropMode(javax.swing.DropMode.ON);
+        table_StudentDetails.setFocusable(false);
+        table_StudentDetails.setGridColor(new java.awt.Color(255, 255, 255));
+        table_StudentDetails.setInheritsPopupMenu(true);
+        table_StudentDetails.setRowHeight(40);
+        jScrollPane3.setViewportView(table_StudentDetails);
+
+        jPanel1.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 110, 870, 550));
+
+        kGradientPanel1.setInheritsPopupMenu(true);
+        kGradientPanel1.setkEndColor(new java.awt.Color(255, 255, 255));
+        kGradientPanel1.setkGradientFocus(150);
+        kGradientPanel1.setkStartColor(new java.awt.Color(102, 102, 255));
+        kGradientPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        rSMaterialButtonCircle6.setText("X");
+        rSMaterialButtonCircle6.setFont(new java.awt.Font("Verdana", 1, 24)); // NOI18N
+        rSMaterialButtonCircle6.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                rSMaterialButtonCircle6MouseClicked(evt);
+            }
+        });
+        kGradientPanel1.add(rSMaterialButtonCircle6, new org.netbeans.lib.awtextra.AbsoluteConstraints(1220, 0, 80, 70));
+
+        txt_sbn.setBackground(new java.awt.Color(153, 153, 255));
+        txt_sbn.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 3, 0, new java.awt.Color(255, 255, 255)));
+        txt_sbn.setAlignmentY(1.0F);
+        txt_sbn.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        txt_sbn.setPlaceholder("Search By Name");
+        txt_sbn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txt_sbnActionPerformed(evt);
+            }
+        });
+        txt_sbn.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txt_sbnKeyPressed(evt);
+            }
+        });
+        kGradientPanel1.add(txt_sbn, new org.netbeans.lib.awtextra.AbsoluteConstraints(900, 70, -1, -1));
+
+        jButton2.setBackground(new java.awt.Color(153, 153, 255));
+        jButton2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jButton2.setText("Search");
+        jButton2.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+            public void mouseMoved(java.awt.event.MouseEvent evt) {
+                jButton2MouseMoved(evt);
+            }
+        });
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
+        kGradientPanel1.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(1130, 70, -1, 30));
+
+        jPanel1.add(kGradientPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1300, 704));
+
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+
+        setSize(new java.awt.Dimension(1300, 704));
+        setLocationRelativeTo(null);
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void rSMaterialButtonCircle5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rSMaterialButtonCircle5ActionPerformed
+        FinalYearData home = new FinalYearData();
+        home.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_rSMaterialButtonCircle5ActionPerformed
+
+    private void rSMaterialButtonCircle6MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_rSMaterialButtonCircle6MouseClicked
+        FinalYearData home = new FinalYearData();
+        home.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_rSMaterialButtonCircle6MouseClicked
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // print page or table... 
+        try {
+            table_StudentDetails.print(JTable.PrintMode.FIT_WIDTH);
+        } catch (Exception e) {
+            System.out.print(e);
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void rSMaterialButtonCircle1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rSMaterialButtonCircle1ActionPerformed
+        clearTable();
+        rSTableStudentDetails();
+    }//GEN-LAST:event_rSMaterialButtonCircle1ActionPerformed
+
+    private void jButton1MouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton1MouseMoved
+        jButton1.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));  // TODO add your handling code here:
+    }//GEN-LAST:event_jButton1MouseMoved
+
+    private void combo_yearMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_combo_yearMouseMoved
+        combo_year.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); // TODO add your handling code here:
+    }//GEN-LAST:event_combo_yearMouseMoved
+
+    private void combo_branchMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_combo_branchMouseMoved
+        combo_branch.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); // TODO add your handling code here:
+    }//GEN-LAST:event_combo_branchMouseMoved
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        clearTable();
+        searchByE();
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton2MouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton2MouseMoved
+        jButton2.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));   // TODO add your handling code here:
+    }//GEN-LAST:event_jButton2MouseMoved
+
+    private void txt_sbnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_sbnActionPerformed
+        if (txt_sbn.getText().equals("")) {
+            clearTable();
+            AllStudentDetails();
+        }
+    }//GEN-LAST:event_txt_sbnActionPerformed
+
+    private void txt_sbnKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txt_sbnKeyPressed
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            clearTable();
+            searchByE();
+        }
+    }//GEN-LAST:event_txt_sbnKeyPressed
+
+    private void rSMaterialButtonCircle2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rSMaterialButtonCircle2ActionPerformed
+        DeleteRecord();
+        clearTable();
+        AllStudentDetails();
+    }//GEN-LAST:event_rSMaterialButtonCircle2ActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(StudentPrint.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(StudentPrint.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(StudentPrint.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(StudentPrint.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new StuDelete().setVisible(true);
+            }
+        });
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JComboBox<String> combo_branch;
+    private javax.swing.JComboBox<String> combo_year;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JScrollPane jScrollPane3;
+    private keeptoo.KGradientPanel kGradientPanel1;
+    private necesario.RSMaterialButtonCircle rSMaterialButtonCircle1;
+    private necesario.RSMaterialButtonCircle rSMaterialButtonCircle2;
+    private rojerusan.RSMaterialButtonCircle rSMaterialButtonCircle5;
+    private rojerusan.RSMaterialButtonCircle rSMaterialButtonCircle6;
+    private rojeru_san.complementos.RSTableMetro table_StudentDetails;
+    private app.bolivia.swing.JCTextField txt_sbn;
+    // End of variables declaration//GEN-END:variables
+}
